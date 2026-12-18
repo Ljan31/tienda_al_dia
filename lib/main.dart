@@ -1,6 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tienda_al_dia/core/theme/app_theme.dart';
+import 'package:tienda_al_dia/features/auth/presentation/pages/auth_gate.dart';
+import 'package:tienda_al_dia/features/auth/presentation/pages/user_management_page.dart';
 
 // void main() {
 //   // runApp(const MainApp());
@@ -14,7 +17,7 @@ Future<void> main() async {
   // Evita descargar fuentes desde Internet.
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  runApp(const MainApp());
+  runApp(const ProviderScope(child: MainApp()));
 }
 
 class MainApp extends StatelessWidget {
@@ -25,7 +28,13 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const Scaffold(body: Center(child: Text('Tienda al Día'))),
+      // home: const Scaffold(body: Center(child: Text('Tienda al Día'))),
+      // home: AuthGate(authenticatedBuilder: (_) => const DashboardPage()),
+      home: AuthGate(authenticatedBuilder: (_) => const UserManagementPage()),
+      // home: AuthGate(
+      //   authenticatedBuilder: (_) =>
+      //       const Scaffold(body: Center(child: Text('Tienda al Día logueado'))),
+      // ),
     );
   }
 }

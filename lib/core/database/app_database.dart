@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:tienda_al_dia/core/database/database_seeder.dart';
+import 'package:tienda_al_dia/core/database/tables/audited_table.dart';
 import 'package:tienda_al_dia/core/database/tables/tables.dart';
 
 part 'app_database.g.dart';
