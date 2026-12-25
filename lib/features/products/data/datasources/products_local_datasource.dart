@@ -142,8 +142,6 @@ class ProductsLocalDatasource {
     required ProductDraft draft,
     required DateTime now,
   }) {
-    final barcode = draft.barcode;
-    final imagePath = draft.imagePath;
     return (_db.update(_db.productsTable)..where((t) => t.id.equals(id))).write(
       ProductsTableCompanion(
         name: Value(draft.name),
@@ -152,8 +150,8 @@ class ProductsLocalDatasource {
         baseUnitId: Value(draft.baseUnitId),
         salePrice: Value(draft.salePrice),
         minStock: Value(draft.minStock),
-        barcode: barcode == null ? const Value.absent() : Value(barcode),
-        imagePath: imagePath == null ? const Value.absent() : Value(imagePath),
+        barcode: Value(draft.barcode),
+        imagePath: Value(draft.imagePath),
         updatedAt: Value(now),
         isSynced: const Value(false),
       ),

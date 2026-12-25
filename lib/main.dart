@@ -5,6 +5,7 @@ import 'package:tienda_al_dia/core/auth/auth_current_user_gateway.dart';
 import 'package:tienda_al_dia/core/theme/app_theme.dart';
 import 'package:tienda_al_dia/features/auth/presentation/pages/auth_gate.dart';
 import 'package:tienda_al_dia/features/auth/presentation/pages/user_management_page.dart';
+import 'package:tienda_al_dia/features/multimedia/presentation/pages/barcode_scanner_page.dart';
 import 'package:tienda_al_dia/features/products/presentation/pages/products_page.dart';
 import 'package:tienda_al_dia/features/products/presentation/providers/products_provider.dart';
 

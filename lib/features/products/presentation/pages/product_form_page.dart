@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tienda_al_dia/core/theme/app_theme.dart';
 import 'package:tienda_al_dia/core/widgets/app_primary_button.dart';
+import 'package:tienda_al_dia/features/multimedia/presentation/providers/multimedia_provider.dart';
+import 'package:tienda_al_dia/features/multimedia/presentation/widgets/product_media_fields.dart';
 import 'package:tienda_al_dia/features/products/domain/entities/product.dart';
 import 'package:tienda_al_dia/features/products/domain/entities/product_category.dart';
 import 'package:tienda_al_dia/features/products/domain/entities/product_draft.dart';
@@ -156,10 +158,16 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     );
 
     final actions = ref.read(productActionsProvider.notifier);
+    final deleteImage = ref.read(deleteProductImageProvider);
     final existing = widget.product;
     final result = existing == null
         ? await actions.create(draft)
         : await actions.updateProduct(existing.id, draft);
+
+    final previousImage = existing?.imagePath;
+    if (result.isRight() && previousImage != null && previousImage != _imagePath) {
+      await deleteImage(previousImage);
+    }
 
     if (!mounted) return;
     result.fold<void>(
@@ -175,6 +183,9 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     final saving = ref.watch(productActionsProvider).isLoading;
     final barcodeBuilder = widget.barcodeFieldBuilder;
     final photoBuilder = widget.photoFieldBuilder;
+    final productId = widget.product?.id;
+    void onBarcodeChanged(String? value) => setState(() => _barcode = value);
+    void onImageChanged(String? value) => setState(() => _imagePath = value);
 
     return Form(
       key: _formKey,
@@ -196,16 +207,22 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
                     setState(() => _categoryId = value),
                 onUnitChanged: (value) => setState(() => _unitId = value),
                 product: widget.product,
-                barcodeField: barcodeBuilder?.call(
-                  context,
-                  _barcode,
-                  (value) => setState(() => _barcode = value),
-                ),
-                photoField: photoBuilder?.call(
-                  context,
-                  _imagePath,
-                  (value) => setState(() => _imagePath = value),
-                ),
+                barcodeField:
+                    barcodeBuilder?.call(context, _barcode, onBarcodeChanged) ??
+                    buildBarcodeField(
+                      context,
+                      _barcode,
+                      onBarcodeChanged,
+                      productId: productId,
+                    ),
+                photoField:
+                    photoBuilder?.call(context, _imagePath, onImageChanged) ??
+                    buildPhotoField(
+                      context,
+                      _imagePath,
+                      onImageChanged,
+                      productId: productId,
+                    ),
               ),
             ),
           ),
