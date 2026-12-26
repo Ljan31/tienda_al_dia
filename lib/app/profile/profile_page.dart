@@ -4,13 +4,13 @@ import 'package:tienda_al_dia/app/session/owner_only.dart';
 import 'package:tienda_al_dia/app/session/session_providers.dart';
 import 'package:tienda_al_dia/core/theme/app_colors.dart';
 import 'package:tienda_al_dia/core/theme/app_theme.dart';
+import 'package:tienda_al_dia/features/auth/presentation/controllers/session_controller.dart';
 import 'package:tienda_al_dia/features/auth/presentation/pages/user_management_page.dart';
 
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
   Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
-    final logout = ref.read(logoutProvider);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -30,7 +30,10 @@ class ProfilePage extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed ?? false) await logout();
+
+    if (confirmed != true || !context.mounted) return;
+
+    ref.read(sessionControllerProvider.notifier).logout();
   }
 
   @override
@@ -65,7 +68,8 @@ class ProfilePage extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const OwnerOnly(child: UserManagementPage()),
+                    builder: (_) =>
+                        const OwnerOnly(child: UserManagementPage()),
                   ),
                 ),
               ),

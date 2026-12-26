@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tienda_al_dia/app/home/dashboard/presentation/dashboard_page.dart';
 import 'package:tienda_al_dia/app/home/home_providers.dart';
 import 'package:tienda_al_dia/app/home/stock_overview.dart';
 import 'package:tienda_al_dia/app/session/app_user.dart';
@@ -15,6 +16,8 @@ import 'package:tienda_al_dia/features/products/domain/failures/product_failure.
 import 'package:tienda_al_dia/features/products/presentation/pages/product_detail_page.dart';
 import 'package:tienda_al_dia/features/products/presentation/pages/product_form_page.dart';
 import 'package:tienda_al_dia/features/products/presentation/widgets/products_message_view.dart';
+import 'package:tienda_al_dia/features/purchases/presentation/pages/purchases_page.dart';
+import 'package:tienda_al_dia/features/sales/presentation/pages/sales_page.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -60,6 +63,36 @@ class HomePage extends ConsumerWidget {
               ),
             ],
           ),
+          const SizedBox(height: AppTheme.spaceLg),
+
+          AppPrimaryButton(
+            label: 'Nueva venta',
+            icon: Icons.point_of_sale_outlined,
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const SalesPage())),
+          ),
+
+          if (user?.isOwner ?? false) ...[
+            const SizedBox(height: AppTheme.spaceMd),
+            AppPrimaryButton(
+              label: 'Compras',
+              icon: Icons.shopping_cart_outlined,
+              useSecondaryColor: true,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const PurchasesPage()),
+              ),
+            ),
+            const SizedBox(height: AppTheme.spaceMd),
+            AppPrimaryButton(
+              label: 'Resumen de caja',
+              icon: Icons.analytics_outlined,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
+              ),
+            ),
+          ],
+
           const SizedBox(height: AppTheme.spaceLg),
           Text('Resumen del catálogo', style: theme.textTheme.titleMedium),
           const SizedBox(height: AppTheme.spaceMd),
@@ -171,7 +204,11 @@ class _QuickAccess extends StatelessWidget {
           child: Column(
             spacing: AppTheme.spaceSm,
             children: [
-              Icon(icon, size: AppTheme.avatarSize * 0.7, color: AppColors.primary),
+              Icon(
+                icon,
+                size: AppTheme.avatarSize * 0.7,
+                color: AppColors.primary,
+              ),
               Text(label, style: Theme.of(context).textTheme.titleSmall),
             ],
           ),
@@ -212,7 +249,9 @@ class _Summary extends StatelessWidget {
               label: 'Agregar producto',
               icon: Icons.add,
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const ProductFormPage()),
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProductFormPage(),
+                ),
               ),
             ),
         ],
